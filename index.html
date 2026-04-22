@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinançaPro | Gestão & Apoio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .mp-blue { background-color: #009EE3; }
+        .mp-blue:hover { background-color: #007EB5; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">Finança<span class="text-indigo-600">Pro</span></h1>
+                <p class="text-slate-500 text-sm">Controle financeiro simplificado</p>
+            </div>
+            <div class="bg-indigo-100 p-3 rounded-full text-indigo-600">
+                <i class="fa-solid fa-wallet fa-lg"></i>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass p-6 rounded-3xl shadow-sm border border-slate-100">
+                <p class="text-slate-500 text-sm font-medium mb-1">Saldo Total</p>
+                <h2 id="balance" class="text-3xl font-bold text-slate-800">R$ 0,00</h2>
+            </div>
+            <div class="bg-emerald-50 p-6 rounded-3xl border border-emerald-100">
+                <p class="text-emerald-600 text-sm font-medium mb-1">Entradas</p>
+                <h2 id="income" class="text-2xl font-bold text-emerald-700">+ R$ 0,00</h2>
+            </div>
+            <div class="bg-rose-50 p-6 rounded-3xl border border-rose-100">
+                <p class="text-rose-600 text-sm font-medium mb-1">Saídas</p>
+                <h2 id="expense" class="text-2xl font-bold text-rose-700">- R$ 0,00</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-6">
+                
+                <div class="glass p-6 rounded-3xl shadow-lg border border-slate-100">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-700">Nova Transação</h3>
+                    <form id="transactionForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Descrição</label>
+                            <input type="text" id="desc" placeholder="Ex: Salário, Supermercado..." class="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Valor (R$)</label>
+                            <input type="number" id="amount" step="0.01" placeholder="0,00" class="w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" required>
+                        </div>
+                        <div class="flex gap-4">
+                            <button type="button" onclick="setType('income')" id="btnIn" class="flex-1 py-3 rounded-xl border-2 border-emerald-500 text-emerald-600 font-bold hover:bg-emerald-500 hover:text-white transition-all">Entrada</button>
+                            <button type="button" onclick="setType('expense')" id="btnOut" class="flex-1 py-3 rounded-xl border-2 border-rose-500 text-rose-600 font-bold hover:bg-rose-500 hover:text-white transition-all">Saída</button>
+                        </div>
+                        <button type="submit" class="w-full bg-slate-800 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-slate-900 transition-transform active:scale-95 uppercase tracking-wide text-sm">Adicionar aos Registos</button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 text-center">
+                    <div class="flex justify-center mb-3 text-yellow-500 text-xl">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star mx-1"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="text-slate-800 font-bold mb-2">Apoie este Projeto!</h4>
+                    <p class="text-slate-500 text-xs mb-5 px-4">
+                        Ajude-nos a manter esta ferramenta gratuita e em constante evolução.
+                    </p>
+                    <a href="https://mpago.la/1B4gjZ6" target="_blank" 
+                       class="mp-blue flex items-center justify-center gap-3 w-full text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-100 transition-all transform hover:-translate-y-1 active:scale-95">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Apoiar via Mercado Pago</span>
+                    </a>
+                    <p class="text-[10px] text-slate-400 mt-4 uppercase font-semibold">Plataforma Segura</p>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="glass p-6 rounded-3xl shadow-sm border border-slate-100 min-h-[500px]">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold text-slate-700">Histórico de Atividade</h3>
+                        <span class="text-xs font-medium bg-slate-100 text-slate-500 py-1 px-3 rounded-full" id="count-items">0 Itens</span>
+                    </div>
+                    <ul id="transactionList" class="space-y-3">
+                        </ul>
+                    <div id="empty-state" class="flex flex-col items-center justify-center h-64 text-slate-300">
+                        <i class="fa-solid fa-folder-open text-5xl mb-4"></i>
+                        <p>Nenhuma transação registada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        let selectedType = 'income';
+
+        const form = document.getElementById('transactionForm');
+        const list = document.getElementById('transactionList');
+        const emptyState = document.getElementById('empty-state');
+        const countDisplay = document.getElementById('count-items');
+
+        // Seleção de tipo (Entrada/Saída)
+        function setType(type) {
+            selectedType = type;
+            document.getElementById('btnIn').className = type === 'income' ? 'flex-1 py-3 rounded-xl bg-emerald-500 text-white font-bold transition-all' : 'flex-1 py-3 rounded-xl border-2 border-emerald-500 text-emerald-600 font-bold transition-all';
+            document.getElementById('btnOut').className = type === 'expense' ? 'flex-1 py-3 rounded-xl bg-rose-500 text-white font-bold transition-all' : 'flex-1 py-3 rounded-xl border-2 border-rose-500 text-rose-600 font-bold transition-all';
+        }
+
+        // Atualização dos totais no topo
+        function updateValues() {
+            const amounts = transactions.map(t => t.type === 'income' ? t.amount : -t.amount);
+            const total = amounts.reduce((acc, item) => (acc += item), 0).toFixed(2);
+            const inc = amounts.filter(item => item > 0).reduce((acc, item) => (acc += item), 0).toFixed(2);
+            const exp = (amounts.filter(item => item < 0).reduce((acc, item) => (acc += item), 0) * -1).toFixed(2);
+
+            document.getElementById('balance').innerText = `R$ ${total.replace('.', ',')}`;
+            document.getElementById('income').innerText = `+ R$ ${inc.replace('.', ',')}`;
+            document.getElementById('expense').innerText = `- R$ ${exp.replace('.', ',')}`;
+            
+            countDisplay.innerText = `${transactions.length} Itens`;
+            emptyState.style.display = transactions.length === 0 ? 'flex' : 'none';
+        }
+
+        // Adiciona elemento visual na lista
+        function addTransactionDOM(transaction) {
+            const li = document.createElement('li');
+            const colorClass = transaction.type === 'income' ? 'text-emerald-600' : 'text-rose-600';
+            const icon = transaction.type === 'income' ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down';
+            
+            li.className = 'flex justify-between items-center p-4 bg-white border border-slate-100 rounded-2xl hover:shadow-md transition-all animate-fade-in';
+            li.innerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center ${transaction.type === 'income' ? 'bg-emerald-100' : 'bg-rose-100'} ${colorClass}">
+                        <i class="fa-solid ${icon}"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-700">${transaction.text}</p>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">${new Date().toLocaleDateString('pt-BR')}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="font-bold ${colorClass}">${transaction.type === 'income' ? '' : '-'} R$ ${transaction.amount.toFixed(2).replace('.', ',')}</span>
+                    <button onclick="removeTransaction(${transaction.id})" class="text-slate-300 hover:text-rose-500 transition-colors p-2"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+            `;
+            list.prepend(li); // Adiciona no topo da lista
+        }
+
+        function init() {
+            list.innerHTML = '';
+            transactions.forEach(addTransactionDOM);
+            updateValues();
+            setType('income');
+        }
+
+        function removeTransaction(id) {
+            transactions = transactions.filter(t => t.id !== id);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            init();
+        }
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const desc = document.getElementById('desc').value;
+            const amount = document.getElementById('amount').value;
+
+            const transaction = {
+                id: Math.floor(Math.random() * 100000),
+                text: desc,
+                amount: parseFloat(amount),
+                type: selectedType
+            };
+
+            transactions.push(transaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            addTransactionDOM(transaction);
+            updateValues();
+            
+            form.reset();
+            setType('income');
+        });
+
+        init();
+    </script>
+</body>
+</html>
